@@ -36,8 +36,22 @@ int main(int argc, char *argv[], char *envp[]) {
     // }
     //     }
     // }
-    for(int i=0; envp[i]!=nullptr; i++) {
-        cout<<envp[i]<<endl;
+    // for(int i=0; envp[i]!=nullptr; i++) {
+    //     cout<<envp[i]<<endl;
+    //}
+    pid_t pid=fork();
+    if(pid<0) {
+        cout<<"fork error"<<endl;
+    } else if(pid==0) {
+        while(1) {
+            cout<<pid<<"child process:"<<pid<<endl;
+            sleep(1);
+        }
+    } else {
+        while(1) {
+            cout<<pid<<"parent process:"<<pid<<endl;
+            sleep(1);
+        }
     }
     return 0;
 }

@@ -18,20 +18,35 @@ int main() {
     // // }
     // int x=0;
     // cin>>x;
-    pid_t pid=fork(); 
+    //观察僵尸进程
+    // pid_t pid=fork(); 
+    // if(pid<0) {
+    //     cout<<"fork error"<<endl;
+    // } else if(pid==0) {
+    //     int n=5;
+    //     while(n--){
+    //         sleep(1);
+    //         cout<<pid<<"child process"<<endl;
+    //     }
+    // } else {
+    //     while(1) {
+    //         sleep(1);
+    //         cout<<pid<<"parent process"<<endl;
+    //     }
+    // }
+    //观察孤儿进程
+    pid_t pid=fork();
     if(pid<0) {
         cout<<"fork error"<<endl;
-    } else if(pid==0) {
-        int n=5;
-        while(n--){
-            sleep(1);
-            cout<<pid<<"child process"<<endl;
-        }
-    } else {
+    } 
+    else if(pid==0) {
         while(1) {
+            cout<<pid<<"child process:"<<pid<<endl;
             sleep(1);
-            cout<<pid<<"parent process"<<endl;
         }
+    }
+     else {
+        cout<<pid<<"parent process:"<<pid<<endl; 
     }
     return 0;
 }
